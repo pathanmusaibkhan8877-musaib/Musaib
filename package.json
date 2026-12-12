@@ -1,0 +1,19 @@
+{
+  "name": "event-ticket-booking-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Event Ticket Booking System built with strict TDD, Express, TypeScript, SQLite, React, and Tailwind CSS",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "test:backend": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
