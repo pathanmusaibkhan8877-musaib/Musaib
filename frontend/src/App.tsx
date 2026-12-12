@@ -121,6 +121,12 @@ export function Dashboard() {
     [events]
   );
 
+  const handleLogout = useCallback(() => {
+    setActiveTab('events');
+    setFilters(INITIAL_FILTERS);
+    logout();
+  }, [logout]);
+
   if (authLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50">
@@ -190,7 +196,7 @@ export function Dashboard() {
         bookingsCount={confirmedBookingsCount}
         onSelectTab={setActiveTab}
         onCreateEvent={() => setIsCreatingEvent(true)}
-        onLogout={logout}
+        onLogout={handleLogout}
       />
 
       {toast && (
