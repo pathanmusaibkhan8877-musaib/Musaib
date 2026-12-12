@@ -61,6 +61,26 @@ export const searchEventsSchema = z.object({
     .transform((v) => v === 'true')
 });
 
+export const bookTicketsSchema = z.object({
+  tickets: z
+    .number({
+      required_error: 'Ticket count is required',
+      invalid_type_error: 'Ticket count must be a whole number'
+    })
+    .int('Ticket count must be a whole number')
+    .min(1, 'Must book at least 1 ticket')
+});
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({
+      required_error: 'Seat count is required',
+      invalid_type_error: 'Seat count must be a whole number'
+    })
+    .int('Seat count must be a whole number')
+    .min(1, 'Must add at least 1 seat')
+});
+
 export function parsePositiveIntParam(rawId: string, label = 'ID'): number {
   const num = Number(rawId);
   if (!Number.isInteger(num) || num <= 0) {
@@ -81,7 +101,7 @@ export function normalizeEventPayload(body: unknown): Record<string, unknown> {
   };
 }
 
-export function parseSchema<T>(schema: z.ZodType<T>, data: unknown): T {
+export function parseSchema<S extends z.ZodTypeAny>(schema: S, data: unknown): z.output<S> {
   const result = schema.safeParse(data);
   if (!result.success) {
     const firstIssue = result.error.issues[0];
@@ -89,5 +109,5 @@ export function parseSchema<T>(schema: z.ZodType<T>, data: unknown): T {
     const message = field ? `${field}: ${firstIssue.message}` : (firstIssue?.message ?? 'Invalid input');
     throw new ValidationError(message);
   }
-  return result.data;
+  return result.data as z.output<S>;
 }

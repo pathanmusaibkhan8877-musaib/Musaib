@@ -1,7 +1,10 @@
 import { Router, type NextFunction, type Response } from 'express';
 import { requireAdmin, type AuthenticatedRequest } from '../middleware/auth.js';
+import type { BookingService } from '../services/bookingService.js';
 import type { EventService } from '../services/eventService.js';
 import {
+  addSeatsSchema,
+  bookTicketsSchema,
   createEventSchema,
   normalizeEventPayload,
   parsePositiveIntParam,
@@ -12,6 +15,7 @@ import {
 
 export function createEventRouter(
   eventService: EventService,
+  bookingService: BookingService,
   authenticate: (req: AuthenticatedRequest, res: Response, next: NextFunction) => void
 ): Router {
   const router = Router();
@@ -64,7 +68,6 @@ export function createEventRouter(
     try {
       const id = parsePositiveIntParam(String(req.params.id), 'event ID');
       const normalized = normalizeEventPayload(req.body);
-      // Only validate fields actually provided in update body
       const definedFields = Object.fromEntries(
         Object.entries(normalized).filter(([, value]) => value !== undefined)
       );
@@ -84,6 +87,32 @@ export function createEventRouter(
         const id = parsePositiveIntParam(String(req.params.id), 'event ID');
         eventService.deleteEvent(id);
         res.status(200).json({ message: 'Event deleted successfully', id });
+      } catch (error) {
+        next(error);
+      }
+    }
+  );
+
+  router.post('/:id/book', (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const eventId = parsePositiveIntParam(String(req.params.id), 'event ID');
+      const { tickets } = parseSchema(bookTicketsSchema, req.body);
+      const result = bookingService.bookTickets(req.user!.sub, eventId, tickets);
+      res.status(201).json(result);
+    } catch (error) {
+      next(error);
+    }
+  });
+
+  router.post(
+    '/:id/add-seats',
+    requireAdmin,
+    (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+      try {
+        const eventId = parsePositiveIntParam(String(req.params.id), 'event ID');
+        const { seats } = parseSchema(addSeatsSchema, req.body);
+        const event = bookingService.addSeats(eventId, seats);
+        res.status(200).json({ event });
       } catch (error) {
         next(error);
       }
