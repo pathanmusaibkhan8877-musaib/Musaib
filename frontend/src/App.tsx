@@ -202,7 +202,7 @@ export function Dashboard() {
       {toast && (
         <div
           role="status"
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-xl ${
+          className={`fixed top-20 right-5 z-50 flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-bold text-white shadow-xl ${
             toast.type === 'success' ? 'bg-slate-900' : 'bg-rose-600'
           }`}
         >

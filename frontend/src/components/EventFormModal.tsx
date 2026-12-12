@@ -84,7 +84,7 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-6">
+        <form onSubmit={handleSubmit} className="space-y-3.5 p-5 sm:p-6">
           {error && (
             <div
               role="alert"
@@ -94,7 +94,7 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
             </div>
           )}
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-3.5 sm:grid-cols-2">
             <div>
               <label htmlFor="evt-code" className="mb-1 block text-xs font-bold uppercase text-slate-600">
                 Event Code
@@ -106,7 +106,7 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
                 value={eventCode}
                 onChange={(e) => setEventCode(e.target.value)}
                 placeholder="CON-2026-09"
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 font-mono text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 font-mono text-sm outline-none focus:border-indigo-500"
               />
             </div>
 
@@ -118,7 +118,7 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
                 id="evt-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
               >
                 <option value="concert">Concert</option>
                 <option value="conference">Conference</option>
@@ -139,7 +139,7 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Electric Sky Music Festival"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
             />
           </div>
 
@@ -154,12 +154,12 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
               placeholder="Madison Square Garden, New York"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
             />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-1">
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div>
               <label htmlFor="evt-price" className="mb-1 block text-xs font-bold uppercase text-slate-600">
                 Price ($)
               </label>
@@ -171,13 +171,13 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
                 required
                 value={ticketPrice}
                 onChange={(e) => setTicketPrice(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
               />
             </div>
 
-            <div className="sm:col-span-1">
+            <div>
               <label htmlFor="evt-seats" className="mb-1 block text-xs font-bold uppercase text-slate-600">
-                Seats
+                Seats Available
               </label>
               <input
                 id="evt-seats"
@@ -187,23 +187,23 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
                 required
                 value={seatsAvailable}
                 onChange={(e) => setSeatsAvailable(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
               />
             </div>
+          </div>
 
-            <div className="sm:col-span-1">
-              <label htmlFor="evt-datetime" className="mb-1 block text-xs font-bold uppercase text-slate-600">
-                Date &amp; Time
-              </label>
-              <input
-                id="evt-datetime"
-                type="datetime-local"
-                required
-                value={dateTime}
-                onChange={(e) => setDateTime(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 px-2.5 py-2.5 text-xs outline-none focus:border-indigo-500"
-              />
-            </div>
+          <div>
+            <label htmlFor="evt-datetime" className="mb-1 block text-xs font-bold uppercase text-slate-600">
+              Date &amp; Time
+            </label>
+            <input
+              id="evt-datetime"
+              type="datetime-local"
+              required
+              value={dateTime}
+              onChange={(e) => setDateTime(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
+            />
           </div>
 
           <div>
@@ -212,11 +212,11 @@ export function EventFormModal({ initialEvent, onClose, onSubmit }: EventFormMod
             </label>
             <textarea
               id="evt-desc"
-              rows={3}
+              rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe the lineup, highlights, and venue details..."
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm outline-none focus:border-indigo-500"
             />
           </div>
 
